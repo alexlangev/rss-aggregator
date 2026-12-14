@@ -5,6 +5,7 @@ import (
 	"os"
 	"log"
 	"encoding/json/v2"
+	"path/filepath"
 )
 
 const configFileName = ".gatorconfig.json"
@@ -59,6 +60,6 @@ func getConfigFilePath() string {
 		// TODO different error handling?
 		log.Fatal(err)
 	}
-	return fp + "/" + configFileName
+	return filepath.Join(fp, configFileName)
 }
 
