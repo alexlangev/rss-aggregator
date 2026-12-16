@@ -2,32 +2,31 @@
 package config
 
 import (
-	"os"
-	"log"
 	"encoding/json/v2"
+	"log"
+	"os"
 	"path/filepath"
 )
 
 const configFileName = ".gatorconfig.json"
 
 type Config struct {
-	DbUrl string `json:"db_url"`
+	DbUrl           string `json:"db_url"`
 	CurrentUserName string `json:"current_user_name"`
 }
 
-func Read() Config {
+func Read() (Config, error) {
 	data, err := os.ReadFile(getConfigFilePath())
 	if err != nil {
-		log.Fatal(err)
+		return Config{}, err
 	}
 
 	cfg := Config{}
 	if err = json.Unmarshal(data, &cfg); err != nil {
-		// TODO different error handling?
-		log.Fatal(err)
+		return Config{}, err
 	}
 
-	return cfg
+	return cfg, nil
 }
 
 // Export a SetUser method on the Config struct that writes the config struct to the JSON file after setting the current_user_name field.
@@ -50,7 +49,7 @@ func Write(cfg Config) error {
 		return err
 	}
 
-	return nil	
+	return nil
 }
 
 // get complete fp of the config file
@@ -62,4 +61,3 @@ func getConfigFilePath() string {
 	}
 	return filepath.Join(fp, configFileName)
 }
-
