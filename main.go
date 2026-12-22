@@ -1,15 +1,20 @@
 package main
 
 import (
+	"database/sql"
 	"fmt"
 	"log"
 	"os"
 
+	_ "github.com/lib/pq"
+
 	c "github.com/alexlangev/rss-aggregator/internal/config"
+	"github.com/alexlangev/rss-aggregator/internal/database"
 )
 
 type state struct {
 	cfg *c.Config
+	db  *database.Queries
 }
 
 func main() {
@@ -18,8 +23,12 @@ func main() {
 		log.Fatalf("error reading config: %v", err)
 	}
 
+	db, err := sql.Open("postgres", cfg.DbUrl)
+	dbQueries := database.New(db)
+
 	programState := state{
 		cfg: &cfg,
+		db:  dbQueries,
 	}
 
 	m := make(map[string]func(*state, command) error)
@@ -29,6 +38,8 @@ func main() {
 
 	// register handlers
 	cmds.register("login", handlerLogin)
+	cmds.register("register", handlerRegister)
+	cmds.register("reset", handlerReset)
 
 	args := os.Args
 	if len(args) <= 1 {
