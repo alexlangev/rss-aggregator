@@ -14,7 +14,7 @@ import (
 
 func handlerLogin(s *state, cmd command) error {
 	if len(cmd.args) != 1 {
-		fmt.Errorf("usage: %s <name>", cmd.name)
+		return fmt.Errorf("usage: %s <name>", cmd.name)
 	}
 
 	uName := cmd.args[0]
@@ -58,6 +58,33 @@ func handlerRegister(s *state, cmd command) error {
 	if err != nil {
 		return err
 	}
+
+	return nil
+}
+
+func handlerUsers(s *state, cmd command) error {
+	if len(cmd.args) != 0 {
+		fmt.Errorf("usage: %s", cmd.name)
+	}
+
+	users, err := s.db.GetUsers(context.Background())
+	if err != nil {
+		return err
+	}
+
+	currentUser := s.cfg.CurrentUserName
+
+	pStr := ""
+
+	for _, u := range users {
+		if u.Name == currentUser {
+			pStr += fmt.Sprintf(" * %s (current)\n", u.Name)
+			continue
+		}
+		pStr += fmt.Sprintf(" * %s\n", u.Name)
+	}
+
+	fmt.Println(pStr)
 
 	return nil
 }
