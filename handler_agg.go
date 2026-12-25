@@ -5,19 +5,15 @@ import (
 	"fmt"
 )
 
-func handlerAgg(s *state, cmd command) error {
-	// temporaty
-	if len(cmd.args) != 0 {
-		return fmt.Errorf("usage: %s", cmd.name)
-	}
+const feedURL = "https://www.wagslane.dev/index.xml"
 
-	// temp hardcoded url
-	rssFeed, err := fetchFeed(context.Background(), "https://www.wagslane.dev/index.xml")
+func handlerAgg(s *state, cmd command) error {
+	feed, err := fetchFeed(context.Background(), feedURL)
 	if err != nil {
 		return err
 	}
 
-	fmt.Println(rssFeed)
+	fmt.Println(feed)
 
 	return nil
 }

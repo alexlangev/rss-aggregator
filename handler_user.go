@@ -35,7 +35,7 @@ func handlerLogin(s *state, cmd command) error {
 
 func handlerRegister(s *state, cmd command) error {
 	if len(cmd.args) != 1 {
-		fmt.Errorf("usage: %s <name>", cmd.name)
+		return fmt.Errorf("usage: %s <name>", cmd.name)
 	}
 
 	uName := cmd.args[0]
@@ -64,7 +64,7 @@ func handlerRegister(s *state, cmd command) error {
 
 func handlerUsers(s *state, cmd command) error {
 	if len(cmd.args) != 0 {
-		fmt.Errorf("usage: %s", cmd.name)
+		return fmt.Errorf("usage: %s", cmd.name)
 	}
 
 	users, err := s.db.GetUsers(context.Background())

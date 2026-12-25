@@ -11,7 +11,7 @@ Connection string:
 run goose migration:
     goose postgres '<connection_string>' up
 
-    goose postgres postgres://postgres:@localhost:5432/gator?sslmode=disable up
+    goose postgres postgres://postgres:@localhost:5432/gator?sslmode=disable up up
 
 
 
