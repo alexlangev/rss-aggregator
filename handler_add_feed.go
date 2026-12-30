@@ -15,7 +15,6 @@ func handlerAddFeed(s *state, cmd command) error {
 		return fmt.Errorf("usage: %s <name> <url>", cmd.name)
 	}
 
-	// get user if from db
 	dbUser, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
 
 	createFeedArgs := database.CreateFeedParams{
@@ -31,8 +30,18 @@ func handlerAddFeed(s *state, cmd command) error {
 		return err
 	}
 
-	// temp print fields
-	fmt.Println(dbFeed)
+	ffrow, err := s.db.CreateFeedFollow(context.Background(), database.CreateFeedFollowParams{
+		ID:        uuid.New(),
+		CreatedAt: time.Now(),
+		UpdatedAt: time.Now(),
+		UserID:    dbUser.ID,
+		FeedID:    dbFeed.ID,
+	})
+	if err != nil {
+		return err
+	}
+
+	fmt.Printf("Created %s\n", ffrow.FeedName)
 
 	return nil
 }

@@ -9,3 +9,17 @@ INSERT INTO feeds (
 )
 VALUES ($1, $2, $3, $4, $5, $6)
 RETURNING *;
+
+-- name: GetFeeds :many
+SELECT *
+FROM feeds;
+
+-- name: GetFeedByUrl :one
+SELECT *
+FROM feeds
+WHERE url = $1;
+
+-- name: GetFeedById :one
+SELECT *
+FROM feeds
+WHERE id = $1;
