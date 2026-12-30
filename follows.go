@@ -10,16 +10,11 @@ import (
 )
 
 // follow command, takes url
-func handlerFollow(s *state, cmd command) error {
+func handlerFollow(s *state, cmd command, user database.User) error {
 	if len(cmd.args) != 1 {
 		return fmt.Errorf("usage: %s", cmd.name)
 	}
 	url := cmd.args[0]
-
-	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
-	if err != nil {
-		return err
-	}
 
 	feed, err := s.db.GetFeedByUrl(context.Background(), url)
 
@@ -64,12 +59,12 @@ func GetFeedFollowsForUser(s state) ([]database.FeedFollow, error) {
 	return ff, nil
 }
 
-func handlerFollowing(s *state, cmd command) error {
+func handlerFollowing(s *state, cmd command, user database.User) error {
 	// print all the names of the feeds the current user is following
 	if len(cmd.args) != 0 {
 		return fmt.Errorf("usage: %s", cmd.name)
 	}
-	uName := s.cfg.CurrentUserName
+	uName := user.Name
 
 	ff, err := GetFeedFollowsForUser(*s)
 	if err != nil {
