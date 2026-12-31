@@ -22,3 +22,9 @@ JOIN users ON users.id = inserted_feed_follow.user_id;
 SELECT *
 FROM feed_follows
 WHERE user_id = $1;
+
+-- name: DeleteFeedFollow :exec
+DELETE
+FROM feed_follows
+WHERE user_id = $1
+AND feed_id = $2;
