@@ -1,3 +1,5 @@
+db name is gator
+
 steps to run postgres (for my flake setup):
     - pg_start 
     - psql -h localhost -p 5432 -U postgres
